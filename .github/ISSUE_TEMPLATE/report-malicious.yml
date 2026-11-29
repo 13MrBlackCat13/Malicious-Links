@@ -1,0 +1,41 @@
+name: "\U0001F6A8 Report malicious domain"
+description: "Suggest adding a domain confirmed as scam, phishing or malware"
+title: "[Report] <domain>"
+labels: ["new entry"]
+body:
+  - type: textarea
+    id: domains
+    attributes:
+      label: Domain(s)
+      description: "One domain per line. Only base domains, no paths."
+      placeholder: |
+        malicious-example.com
+        another-scam.net
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Threat type
+      options:
+        - Phishing
+        - Scam / fraud
+        - Malware distribution
+        - C2 / botnet infrastructure
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "Screenshot, link to a threat report, sandbox analysis, VirusTotal, URLhaus entry — anything verifiable"
+    validations:
+      required: true
+  - type: checkboxes
+    id: note
+    attributes:
+      label: Note
+      options:
+        - label: "I checked the domain is not already in `malicious_domains.txt`"
+          required: true

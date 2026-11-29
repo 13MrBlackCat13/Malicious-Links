@@ -1,0 +1,67 @@
+{
+  "user_agent": "MaliciousLinks-Collector/1.0 (+https://github.com/13MrBlackCat13/Malicious-Links)",
+  "timeout_seconds": 90,
+  "max_workers": 4,
+  "sources": [
+    {
+      "id": "phishing-db",
+      "name": "Phishing.Database (mitchellkrogza) — active phishing domains",
+      "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+      "type": "txt_domains",
+      "license": "GPL-3.0",
+      "enabled": true
+    },
+    {
+      "id": "scam-blocklist",
+      "name": "Jarelllama's Scam Blocklist — wildcard scam domains",
+      "url": "https://raw.githubusercontent.com/jarelllama/Scam-Blocklist/main/lists/wildcard_domains/scams.txt",
+      "type": "txt_domains",
+      "license": "CC-BY-4.0",
+      "enabled": true
+    },
+    {
+      "id": "phishing-army-snapshot",
+      "name": "Phishing Army (hourly snapshot mirror)",
+      "url": "https://raw.githubusercontent.com/anhdowastaken/phishing-army-last-3-hours/master/phishing_army_cache.txt",
+      "type": "txt_domains",
+      "license": "CC-BY-4.0",
+      "enabled": true
+    },
+    {
+      "id": "openphish",
+      "name": "OpenPhish Community Feed — phishing URLs",
+      "url": "https://openphish.com/feed.txt",
+      "type": "txt_urls",
+      "license": "Free for personal / non-commercial use",
+      "enabled": true
+    },
+    {
+      "id": "quidsup-malicious",
+      "name": "QuidsUp NoTrack malicious domains",
+      "url": "https://gitlab.com/quidsup/notrack-blocklists/-/raw/master/malware.list",
+      "type": "txt_domains",
+      "license": "See feed",
+      "enabled": true
+    },
+    {
+      "id": "urlhaus",
+      "name": "abuse.ch URLhaus — malware distribution domains (Auth-Key required since 2026-10-21)",
+      "url": "https://urlhaus.abuse.ch/api/v1/export/domains/",
+      "type": "txt_domains",
+      "license": "CC-BY-4.0",
+      "enabled": false,
+      "auth_env": "ABUSECH_AUTH_KEY",
+      "note": "Get a free key at https://auth.abuse.ch/, then enable this source and set the ABUSECH_AUTH_KEY secret in GitHub Actions"
+    },
+    {
+      "id": "threatfox",
+      "name": "abuse.ch ThreatFox — C2/IOC domains (Auth-Key required since 2026-10-21)",
+      "url": "https://threatfox.abuse.ch/api/v1/export/domains/",
+      "type": "txt_domains",
+      "license": "CC-BY-4.0",
+      "enabled": false,
+      "auth_env": "ABUSECH_AUTH_KEY",
+      "note": "Same Auth-Key as URLhaus"
+    }
+  ]
+}

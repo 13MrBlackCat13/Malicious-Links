@@ -1,0 +1,39 @@
+name: "\U0001F6E1\U0000FE0F False positive — remove my domain"
+description: "Request removal of a domain that was blocked by mistake"
+title: "[False positive] <domain>"
+labels: ["false positive"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: "The exact domain that is wrongly listed"
+      placeholder: "example.com"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What is the domain actually used for?
+      options:
+        - Legitimate business / website
+        - Personal blog or project
+        - Email / mail infrastructure
+        - CDN / shared hosting / cloud service
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence it is legitimate
+      description: "Link to the site, company registration, DNS history — anything that shows this is not malicious"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: "I understand that false-positive removals are added to `scripts/whitelist.txt` so feed aggregators will not re-add this domain"
+          required: true

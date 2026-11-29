@@ -1,35 +1,78 @@
 # Malicious-Links
-## Description
 
-This repository provides a list of over 1,000,000 domain names identified as scams, phishing, or malicious. This list can be used for blocking, monitoring, or analyzing online threats.
+![domains](https://img.shields.io/badge/domains-3%2C303%2C355-crimson)
+![last commit](https://img.shields.io/github/last-commit/13MrBlackCat13/Malicious-Links)
+![license](https://img.shields.io/badge/license-MIT-blue)
 
-## Structure
+A blocklist of **3.3+ million** domains identified as scams, phishing, malware
+distribution, or other malicious infrastructure. The list is merged
+automatically every week from public threat feeds and manually curated through
+pull requests.
 
-- `malicious_domains.txt`: the main text file containing the list of malicious domains.
+## Downloads
 
-## Usage
+| Format | Direct link | For |
+|---|---|---|
+| Plain text (canonical) | [malicious_domains.txt](https://raw.githubusercontent.com/13MrBlackCat13/Malicious-Links/main/malicious_domains.txt) | Any tool, scripting |
+| AdGuard / uBlock | [adguard.txt](https://github.com/13MrBlackCat13/Malicious-Links/releases/latest/download/adguard.txt) | AdGuard, AdGuard Home, uBlock Origin, Brave |
+| hosts | [hosts.txt](https://github.com/13MrBlackCat13/Malicious-Links/releases/latest/download/hosts.txt) | `/etc/hosts`, Pi-hole |
+| dnsmasq | [dnsmasq.txt](https://github.com/13MrBlackCat13/Malicious-Links/releases/latest/download/dnsmasq.txt) | dnsmasq |
+| unbound | [unbound.txt](https://github.com/13MrBlackCat13/Malicious-Links/releases/latest/download/unbound.txt) | Unbound `local-zone` |
+| Checksums | [sha256sums.txt](https://github.com/13MrBlackCat13/Malicious-Links/releases/latest/download/sha256sums.txt) | Integrity verification |
 
-1. Clone the repository or download the `malicious_domains.txt` file.
-2. Integrate the list into your security system, blocking tool, or use it for analysis.
+Format files are rebuilt and published as release assets by CI every time the
+list changes. Verify integrity: `sha256sum -c sha256sums.txt`.
 
-## Contribution
+> With millions of entries, traditional DNS resolvers like dnsmasq struggle —
+> **AdGuard Home** handles this size well. Pi-hole works, but loading a
+> multi-million-entry hosts file slows startup noticeably.
 
-If you've discovered a domain that's not on the list but have evidence of its malicious nature:
+## List format
 
-1. Fork the repository.
-2. Add the domain to `malicious_domains.txt`.
-3. Create a pull request with a description and proof of the domain's maliciousness.
+- One domain per line, lowercase, sorted.
+- An entry blocks the domain itself and all of its subdomains.
+- Entries with a leading dot (`example.com` written as `.example.com`) are
+  wildcard markers inherited from an upstream feed; they carry the same
+  semantics.
+- E-mail addresses, URLs and IP addresses are intentionally excluded — the list
+  is domains only.
 
-If you're a domain owner and believe your domain was mistakenly listed:
+## Usage examples
 
-1. Fork the repository.
-2. Remove the domain from `malicious_domains.txt`.
-3. Create a pull request with a justification for the removal and any proof to support your claim. We understand that domain names can often be incorrectly flagged, and we're committed to addressing such issues promptly.
+**AdGuard Home** → Filters → DNS blocklists → Add blocklist → paste the
+`adguard.txt` release URL.
+
+**uBlock Origin** → Dashboard → Filter lists → Custom → Import → paste the
+`adguard.txt` release URL.
+
+**hosts file**: download `hosts.txt` and append its contents to `/etc/hosts`
+(root/admin required).
+
+**Pi-hole**: Group management → Adlists → add the
+`hosts.txt` release URL (or use the raw `malicious_domains.txt` via a
+regex-compatible tool).
+
+## How the list is maintained
+
+- **Automatic:** a weekly GitHub Actions job ([workflow](.github/workflows/auto-update.yml))
+  downloads every enabled feed from [`scripts/sources.json`](scripts/sources.json),
+  merges, normalizes, deduplicates, commits the result and publishes a release.
+- **Manual:** anyone can add domains via pull request or issue (see
+  [CONTRIBUTING.md](CONTRIBUTING.md)). CI validates every added line.
+- **False positives:** confirmed removals go into
+  [`scripts/whitelist.txt`](scripts/whitelist.txt), which both the manual list
+  and the feed aggregator respect — a domain once removed stays removed.
+- Per-run feed status is always visible in
+  [`sources_report.md`](sources_report.md).
 
 ## Disclaimer
 
-While we strive to maintain the accuracy and relevance of the list, we cannot guarantee 100% accuracy. Use at your own risk.
+No blocklist can guarantee 100% accuracy. Domains can be misclassified, and
+legitimate services occasionally share infrastructure with abusive ones. Review
+the list for your own environment before deploying. Use at your own risk.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Repository code and documentation are licensed under the [MIT License](LICENSE).
+The merged feed data retains the licenses of its upstream sources — see
+[sources.md](sources.md) for per-source attribution and terms.

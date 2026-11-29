@@ -1,0 +1,12 @@
+# Whitelist — domains that must NEVER appear in malicious_domains.txt.
+#
+# Use this for confirmed false positives. Adding a domain here:
+#   1. removes it from the list on the next normalization/CI run;
+#   2. prevents feed aggregators from re-adding it automatically.
+#
+# One domain per line. Blank lines and lines starting with "#" are ignored.
+# Keep entries lowercase. A leading dot is stripped automatically.
+#
+# Examples (remove the "#" to activate):
+# example-false-positive.com
+# my-own-domain.net

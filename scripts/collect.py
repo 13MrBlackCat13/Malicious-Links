@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Collect malicious domains from public feeds and merge them into the main list.
+
+Reads scripts/sources.json, downloads every enabled feed, extracts domains,
+merges them with the current malicious_domains.txt and writes:
+
+- malicious_domains.txt  (sorted, normalized union)
+- sources_report.md      (per-source status/counters for this run)
+- stats.json             (machine-readable summary used by CI)
+
+Downloaded feeds are cached under .cache/ (gitignored) for inspection only;
+they are treated as untrusted text and never executed.
+
+Usage:
+  python -I scripts/collect.py [--dry-run] [--only SOURCE_ID] [--report PATH]
+"""
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from normalize import clean  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent
+MAIN_LIST = REPO / "malicious_domains.txt"
+WHITELIST = SCRIPTS / "whitelist.txt"
+CACHE_DIR = REPO / ".cache"
+
+UA_PLACEHOLDER = "MaliciousLinks-Collector/1.0"
+
+
+class FeedError(Exception):
+    pass
+
+
+def load_whitelist() -> set[str]:
+    if not WHITELIST.exists():
+        return set()
+    out = set()
+    for line in WHITELIST.read_text(encoding="utf-8", errors="replace").splitlines():
+        domain = clean(line)
+        if domain:
+            out.add(domain)
+            out.add(domain.lstrip("."))
+    return out
+
+
+def extract_domain_from_url(value: str) -> str | None:
+    value = value.strip()
+    if not value or value.startswith("#"):
+        return None
+    if "://" not in value:
+        value = "http://" + value
+    try:
+        host = urlsplit(value).hostname or ""
+    except ValueError:
+        return None
+    return clean(host)
+
+
+def parse_feed(text: str, feed_type: str) -> set[str]:
+    domains: set[str] = set()
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", "!", "@@")):
+            continue
+        if feed_type == "txt_domains":
+            # tolerate adguard rules or hosts entries that sneak into domain lists
+            if line.startswith("||") and line.endswith("^"):
+                line = line[2:-1]
+            if line.startswith("0.0.0.0 ") or line.startswith("127.0.0.1 "):
+                line = line.split()[-1]
+            domain = clean(line)
+        elif feed_type == "txt_urls":
+            domain = extract_domain_from_url(line)
+        elif feed_type == "hosts":
+            parts = line.split()
+            domain = clean(parts[-1]) if len(parts) >= 2 and not parts[0].startswith("#") else None
+        elif feed_type == "adguard":
+            if line.startswith("||") and line.endswith("^"):
+                domain = clean(line[2:-1])
+            else:
+                domain = None
+        elif feed_type == "rpz":
+            parts = line.split()
+            if len(parts) >= 3 and parts[1].upper() == "CNAME" and parts[0] != "@":
+                domain = clean(parts[0].rstrip("."))
+            else:
+                domain = None
+        else:
+            raise FeedError(f"unknown feed type: {feed_type}")
+        if domain:
+            domains.add(domain)
+    return domains
+
+
+def fetch(source: dict, config: dict) -> tuple[dict, str | None, int]:
+    """Download one feed. Returns (source, text, http_status); text=None on failure."""
+    url = source["url"]
+    headers = {"User-Agent": config.get("user_agent", UA_PLACEHOLDER)}
+    auth_env = source.get("auth_env")
+    if auth_env:
+        key = os.environ.get(auth_env, "").strip()
+        if not key:
+            return source, None, 0  # skipped: no key
+        headers["Auth-Key"] = key
+    timeout = config.get("timeout_seconds", 90)
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status != 200:
+                return source, None, resp.status
+            data = resp.read()
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise FeedError(f"network error: {exc}") from exc
+    text = data.decode("utf-8", errors="replace")
+    head = text[:512].lstrip().lower()
+    if head.startswith("<!doctype") or head.startswith("<html"):
+        raise FeedError("feed returned HTML — URL probably moved")
+    if not text.strip():
+        raise FeedError("feed returned empty body")
+    return source, text, 200
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="do not write the main list")
+    parser.add_argument("--only", help="process a single source id (for testing)")
+    parser.add_argument("--report", default=str(REPO / "sources_report.md"))
+    args = parser.parse_args()
+
+    config = json.loads((SCRIPTS / "sources.json").read_text(encoding="utf-8"))
+    whitelist = load_whitelist()
+
+    existing: set[str] = set()
+    if MAIN_LIST.exists():
+        for line in MAIN_LIST.read_text(encoding="utf-8", errors="replace").splitlines():
+            domain = clean(line)
+            if domain:
+                existing.add(domain)
+
+    sources = [s for s in config["sources"] if s.get("enabled", False)]
+    if args.only:
+        sources = [s for s in sources if s["id"] == args.only]
+
+    total_before = len(existing)
+
+    results: list[dict] = []
+    max_workers = config.get("max_workers", 4)
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = {pool.submit(fetch, s, config): s for s in sources}
+        for future in as_completed(futures):
+            source = futures[future]
+            try:
+                src, text, status = future.result()
+            except FeedError as exc:
+                results.append({**source, "status": f"error: {exc}", "count": 0, "new": 0})
+                continue
+            if text is None:
+                results.append(
+                    {**source, "status": f"skipped: {source.get('auth_env')} not set", "count": 0, "new": 0}
+                )
+                continue
+            domains = parse_feed(text, source["type"])
+            new = {d for d in domains if d not in existing and d not in whitelist}
+            blocked = len(domains & whitelist)
+            results.append(
+                {
+                    **source,
+                    "status": "ok",
+                    "count": len(domains),
+                    "new": len(new),
+                    "whitelist_blocked": blocked,
+                }
+            )
+            existing |= new
+            if CACHE_DIR.exists():
+                (CACHE_DIR / f"{source['id']}.txt").write_text(text, encoding="utf-8", errors="replace")
+
+    ordered = sorted(existing)
+    now = datetime.now(timezone.utc)
+
+    if not args.dry_run:
+        MAIN_LIST.write_text("\n".join(ordered) + "\n", encoding="utf-8")
+
+    ok_rows = "\n".join(
+        f"| `{r['id']}` | {r['status']} | {r['count']:,} | +{r['new']:,} |"
+        for r in sorted(results, key=lambda r: -r["count"])
+    )
+    report = f"""# Feed sync report
+
+Generated: {now.strftime('%Y-%m-%d %H:%M UTC')}
+
+| Total domains before | Total domains after | New this run |
+|---|---|---|
+| {total_before:,} | {len(ordered):,} | +{len(ordered) - total_before:,} |
+
+## Sources
+
+| id | status | entries | new |
+|---|---|---|---|
+{ok_rows}
+"""
+    Path(args.report).write_text(report, encoding="utf-8")
+
+    stats = {
+        "generated": now.isoformat(),
+        "total": len(ordered),
+        "new_this_run": len(ordered) - total_before,
+        "sources": {r["id"]: {"status": r["status"], "count": r["count"], "new": r["new"]} for r in results},
+    }
+    (REPO / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+
+    for r in sorted(results, key=lambda r: -r["count"]):
+        print(f"{r['id']:<24} {r['status']:<45} entries={r['count']:>8}  new=+{r['new']}")
+    print(f"total: {total_before:,} -> {len(ordered):,}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

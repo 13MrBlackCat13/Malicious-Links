@@ -1,0 +1,67 @@
+name: Feed sync & release
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect feeds and merge
+        env:
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
+        run: python -I scripts/collect.py
+
+      - name: Generate consumer formats
+        run: python -I scripts/generate_formats.py
+
+      - name: Update README stats
+        run: python -I scripts/update_readme.py
+
+      - name: Commit and release when the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          TAG="v$(date -u +%Y.%m.%d)"
+          NEW=$(python -I -c "import json;print(json.load(open('stats.json'))['new_this_run'])")
+          TOTAL=$(python -I -c "import json;print(f\"{json.load(open('stats.json'))['total']:,}\")")
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add malicious_domains.txt sources_report.md stats.json README.md
+          if git diff --cached --quiet; then
+            echo "No changes — skipping commit and release."
+            exit 0
+          fi
+          git commit -m "feed sync: $DATE (+$NEW domains, total $TOTAL)"
+          git push
+
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
+            : # tag is free
+          else
+            TAG="$TAG-$(date -u +%H%M)"
+          fi
+
+          REPORT=$(cat sources_report.md)
+          gh release create "$TAG" \
+            --title "Feed sync $DATE — $TOTAL domains" \
+            --notes "$REPORT" \
+            formats/hosts.txt formats/adguard.txt formats/dnsmasq.txt formats/unbound.txt formats/sha256sums.txt

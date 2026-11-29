@@ -1,0 +1,5 @@
+# Generated artifacts (published as release assets by CI, not committed)
+formats/
+.cache/
+*.bak
+__pycache__/
