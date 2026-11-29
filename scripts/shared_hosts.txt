@@ -1,0 +1,76 @@
+# Shared infrastructure — base domains that must NEVER be added to the
+# malicious_domains.txt list, because malware/phishing is routinely HOSTED on
+# these platforms and blocking the base domain would break them for everyone.
+#
+# Subdomain entries (e.g. mc-goobaclient.netlify.app) are still allowed —
+# only the exact base domain is protected. Enforced by normalize.py,
+# collect.py and validate.py.
+#
+# CDN / cloud hosting
+cloudfront.net
+azurewebsites.net
+azureedge.net
+appspot.com
+firebaseapp.com
+firebaseio.com
+storage.googleapis.com
+workers.dev
+pages.dev
+herokuapp.com
+onrender.com
+fly.dev
+repl.co
+glitch.me
+vercel.app
+netlify.app
+deno.dev
+amazonaws.com
+# Developer platforms
+github.com
+githubusercontent.com
+gitlab.com
+bitbucket.org
+sourceforge.net
+npmjs.com
+pastebin.com
+# Messaging / file sharing
+discord.com
+discordapp.com
+discordapp.net
+telegram.org
+t.me
+telegra.ph
+cdn.discordapp.com
+dropbox.com
+drive.google.com
+docs.google.com
+onedrive.live.com
+mega.nz
+wetransfer.com
+sendvid.com
+# Site builders / hosting
+wordpress.com
+medium.com
+wixsite.com
+wixstatic.com
+squarespace.com
+weebly.com
+weeblysite.com
+godaddysites.com
+blogspot.com
+web.app
+myshopify.com
+notion.site
+substack.com
+beehiiv.com
+ghost.io
+# Email providers (phishing "from" spoofing target, never a block target)
+gmail.com
+outlook.com
+hotmail.com
+yahoo.com
+proton.me
+protonmail.com
+icloud.com
+mail.ru
+yandex.ru

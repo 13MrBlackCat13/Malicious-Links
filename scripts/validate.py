@@ -39,6 +39,19 @@ def load_whitelist() -> set[str]:
     return out
 
 
+def load_shared_hosts() -> set[str]:
+    """Base domains of shared infrastructure — exact base must never be listed."""
+    shared_file = SCRIPTS / "shared_hosts.txt"
+    out: set[str] = set()
+    if not shared_file.exists():
+        return out
+    for line in shared_file.read_text(encoding="utf-8", errors="replace").splitlines():
+        domain = line.strip().lower()
+        if domain and not domain.startswith("#"):
+            out.add(domain.lstrip("."))
+    return out
+
+
 def check_whole_list() -> list[str]:
     problems: list[str] = []
     if not MAIN_LIST.exists():
@@ -46,6 +59,7 @@ def check_whole_list() -> list[str]:
     previous = ""
     seen: set[str] = set()
     whitelist = load_whitelist()
+    shared_hosts = load_shared_hosts()
     count = 0
     for i, raw in enumerate(MAIN_LIST.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         line = raw.strip()
@@ -59,6 +73,8 @@ def check_whole_list() -> list[str]:
             problems.append(f"line {i}: invalid domain {line!r}")
         if line in whitelist:
             problems.append(f"line {i}: whitelisted entry {line!r}")
+        if line.lstrip(".") in shared_hosts:
+            problems.append(f"line {i}: shared-infrastructure base domain {line!r} (see scripts/shared_hosts.txt)")
         if line <= previous and line != previous:
             problems.append(f"line {i}: sort order broken after {previous!r}")
         if line in seen:
@@ -90,6 +106,7 @@ def check_pr() -> list[str]:
     if MAIN_LIST.exists():
         existing = {l.strip() for l in MAIN_LIST.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()}
     whitelist = load_whitelist()
+    shared_hosts = load_shared_hosts()
     added = pr_added_lines()
     print(f"validating {len(added)} added lines")
     for line in added:
@@ -103,6 +120,8 @@ def check_pr() -> list[str]:
             problems.append(f"invalid domain: {stripped!r}")
         if stripped in whitelist:
             problems.append(f"whitelisted entry: {stripped!r}")
+        if stripped.lstrip(".") in shared_hosts:
+            problems.append(f"shared-infrastructure base domain: {stripped!r} (see scripts/shared_hosts.txt)")
         if stripped in existing:
             problems.append(f"duplicate of an existing entry: {stripped!r}")
     return problems

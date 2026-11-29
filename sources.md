@@ -20,8 +20,8 @@ code and documentation only.
 | `disconnect-malware` | [Disconnect](https://disconnect.me/) | Malware domains | GPL-3.0 | disabled — feed emptied by upstream (2026-11-29) |
 | `botvrij-hostnames` | [botvrij.eu](https://www.botvrij.eu/) | C2/backdoor hostnames (MISP IOCs) | CC-BY-4.0 | disabled — IOC lists purged by upstream (2026-11-29) |
 | `botvrij-domains` | [botvrij.eu](https://www.botvrij.eu/) | Malicious domains (MISP IOCs) | CC-BY-4.0 | disabled — IOC lists purged by upstream (2026-11-29) |
-| `urlhaus` | [abuse.ch URLhaus](https://urlhaus.abuse.ch/) | Malware distribution URLs/domains | CC-BY-4.0 | disabled — requires free [Auth-Key](https://auth.abuse.ch/) (`ABUSECH_AUTH_KEY`) |
-| `threatfox` | [abuse.ch ThreatFox](https://threatfox.abuse.ch/) | C2 / IOC domains | CC-BY-4.0 | disabled — same Auth-Key as URLhaus |
+| `urlhaus` | [abuse.ch URLhaus](https://urlhaus.abuse.ch/) | Malware distribution URLs (hosts extracted, bare IPs skipped) | CC-BY-4.0 | enabled — requires [Auth-Key](https://auth.abuse.ch/), set as `ABUSECH_AUTH_KEY` |
+| `threatfox` | [abuse.ch ThreatFox](https://threatfox.abuse.ch/) | C2 / IOC domains (only `url`/`domain` IOC types used) | CC-BY-4.0 | enabled — same `ABUSECH_AUTH_KEY` |
 
 ## Notes on licensing
 

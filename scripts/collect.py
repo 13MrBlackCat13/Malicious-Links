@@ -15,6 +15,7 @@ Usage:
   python -I scripts/collect.py [--dry-run] [--only SOURCE_ID] [--report PATH]
 """
 import argparse
+import csv
 import json
 import os
 import sys
@@ -26,7 +27,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from normalize import clean  # noqa: E402
+from normalize import clean, load_shared_hosts  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
@@ -68,6 +69,25 @@ def extract_domain_from_url(value: str) -> str | None:
 
 def parse_feed(text: str, feed_type: str) -> set[str]:
     domains: set[str] = set()
+
+    if feed_type in ("urlhaus_csv", "threatfox_csv"):
+        rows = csv.reader(
+            (l for l in text.splitlines() if l and not l.startswith("#")),
+            skipinitialspace=True,
+        )
+        for row in rows:
+            if feed_type == "urlhaus_csv":
+                # "id","date_added","url","url_status",... — url is column 2
+                domain = extract_domain_from_url(row[2]) if len(row) >= 3 else None
+            else:
+                # ThreatFox IOC export: col 2 = value, col 3 = ioc_type
+                if len(row) < 4 or row[3] not in ("url", "domain"):
+                    continue
+                domain = extract_domain_from_url(row[2]) if row[3] == "url" else clean(row[2].lower().rstrip("."))
+            if domain:
+                domains.add(domain)
+        return domains
+
     for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith(("#", "!", "@@")):
@@ -145,6 +165,7 @@ def main() -> int:
 
     config = json.loads((SCRIPTS / "sources.json").read_text(encoding="utf-8"))
     whitelist = load_whitelist()
+    shared_hosts = load_shared_hosts()
 
     existing: set[str] = set()
     if MAIN_LIST.exists():
@@ -176,6 +197,8 @@ def main() -> int:
                 )
                 continue
             domains = parse_feed(text, source["type"])
+            # shared-infrastructure base domains are never added (subdomains are fine)
+            domains -= shared_hosts
             new = {d for d in domains if d not in existing and d not in whitelist}
             blocked = len(domains & whitelist)
             results.append(

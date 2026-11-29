@@ -3,3 +3,4 @@ formats/
 .cache/
 *.bak
 __pycache__/
+.env

@@ -122,21 +122,21 @@
       "id": "urlhaus",
       "name": "abuse.ch URLhaus — malware distribution URLs/hosts (Auth-Key required since 2026-10-21)",
       "url": "https://urlhaus-api.abuse.ch/v2/files/exports/{AUTH_KEY}/recent.csv",
-      "type": "txt_urls",
+      "type": "urlhaus_csv",
       "license": "CC-BY-4.0",
-      "enabled": false,
+      "enabled": true,
       "auth_env": "ABUSECH_AUTH_KEY",
-      "note": "Free key at https://auth.abuse.ch/. The key is substituted into the URL placeholder. Column format is unverified until first successful fetch — check with: python -I scripts/collect.py --only urlhaus"
+      "note": "Verified 2026-11-29. CSV columns: id,date,url,status,... Free key at https://auth.abuse.ch/, set as ABUSECH_AUTH_KEY secret"
     },
     {
       "id": "threatfox",
       "name": "abuse.ch ThreatFox — C2/IOC domains (Auth-Key required since 2026-10-21)",
       "url": "https://threatfox-api.abuse.ch/v2/files/exports/{AUTH_KEY}/recent.csv",
-      "type": "txt_urls",
+      "type": "threatfox_csv",
       "license": "CC-BY-4.0",
-      "enabled": false,
+      "enabled": true,
       "auth_env": "ABUSECH_AUTH_KEY",
-      "note": "Same key as URLhaus. Export path unverified — confirm on https://threatfox.abuse.ch/api/ before enabling"
+      "note": "Verified 2026-11-29. IOC export; only url/domain IOC types are used (hashes skipped). Same ABUSECH_AUTH_KEY secret"
     }
   ]
 }

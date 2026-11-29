@@ -55,18 +55,33 @@ def load_whitelist() -> set[str]:
     return out
 
 
+def load_shared_hosts() -> set[str]:
+    """Base domains of shared infrastructure: exact base never allowed, subdomains fine."""
+    shared_file = REPO / "scripts" / "shared_hosts.txt"
+    if not shared_file.exists():
+        return set()
+    out = set()
+    for line in shared_file.read_text(encoding="utf-8", errors="replace").splitlines():
+        domain = clean(line)
+        if domain:
+            out.add(domain.lstrip("."))
+    return out
+
+
 def main() -> int:
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "malicious_domains.txt"
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else src
     raw = src.read_text(encoding="utf-8", errors="replace")
     lines = raw.splitlines()
     whitelist = load_whitelist()
+    shared_hosts = load_shared_hosts()
 
     seen: set[str] = set()
     wildcards: set[str] = set()
     dropped = 0
     accepted = 0
     whitelisted = 0
+    shared_removed = 0
     for line in lines:
         cleaned = clean(line)
         if cleaned is None:
@@ -75,6 +90,9 @@ def main() -> int:
             continue
         if cleaned in whitelist or cleaned.lstrip(".") in whitelist:
             whitelisted += 1
+            continue
+        if cleaned.lstrip(".") in shared_hosts:
+            shared_removed += 1
             continue
         accepted += 1
         if cleaned.startswith("."):
@@ -94,6 +112,7 @@ def main() -> int:
         "duplicates_removed": max(0, accepted - len(seen)),
         "invalid_or_dropped": dropped,
         "whitelisted_removed": whitelisted,
+        "shared_host_bases_removed": shared_removed,
         "wildcard_entries": len(wildcards),
     }
     for k, v in stats.items():
