@@ -44,6 +44,81 @@
       "enabled": true
     },
     {
+      "id": "phishing-filter",
+      "name": "malware-filter phishing-filter — aggregated phishing domains",
+      "url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-domains.txt",
+      "type": "txt_domains",
+      "license": "MIT",
+      "enabled": true
+    },
+    {
+      "id": "kadhosts",
+      "name": "KADhosts (PolishFiltersTeam) — fraud and scam domains",
+      "url": "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt",
+      "type": "hosts",
+      "license": "MPL-2.0",
+      "enabled": true
+    },
+    {
+      "id": "shadowwhisperer-malware",
+      "name": "ShadowWhisperer BlockLists — malware domains",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malware",
+      "type": "txt_domains",
+      "license": "See repo (attribution required)",
+      "enabled": true
+    },
+    {
+      "id": "shadowwhisperer-scam",
+      "name": "ShadowWhisperer BlockLists — scam domains",
+      "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Scam",
+      "type": "txt_domains",
+      "license": "See repo (attribution required)",
+      "enabled": true
+    },
+    {
+      "id": "disconnect-malware",
+      "name": "Disconnect malware domains",
+      "url": "https://s3.amazonaws.com/lists.disconnect.me/simple_malware.txt",
+      "type": "txt_domains",
+      "license": "GPL-3.0",
+      "enabled": false,
+      "note": "Feed emptied by upstream (4 lines as of 2026-11-29) — re-enable if it repopulates"
+    },
+    {
+      "id": "cybercrime-tracker",
+      "name": "CyberCrime-Tracker — C2 URLs (hosts extracted, IPs skipped)",
+      "url": "http://cybercrime-tracker.net/all.php",
+      "type": "txt_urls",
+      "license": "Public research feed",
+      "enabled": true
+    },
+    {
+      "id": "vxvault",
+      "name": "VX Vault — last 100 fresh malicious links",
+      "url": "http://vxvault.net/URL_List.php",
+      "type": "txt_urls",
+      "license": "Public research feed",
+      "enabled": true
+    },
+    {
+      "id": "botvrij-hostnames",
+      "name": "botvrij.eu — C2/backdoor hostnames (MISP IOC export)",
+      "url": "https://www.botvrij.eu/data/ioclist.hostname",
+      "type": "ioc_first",
+      "license": "Public research feed (CC-BY-4.0)",
+      "enabled": false,
+      "note": "IOC lists purged by upstream (8 lines as of 2026-11-29) — re-enable if it repopulates"
+    },
+    {
+      "id": "botvrij-domains",
+      "name": "botvrij.eu — malicious domains (MISP IOC export)",
+      "url": "https://www.botvrij.eu/data/ioclist.domain",
+      "type": "ioc_first",
+      "license": "Public research feed (CC-BY-4.0)",
+      "enabled": false,
+      "note": "IOC lists purged by upstream (8 lines as of 2026-11-29) — re-enable if it repopulates"
+    },
+    {
       "id": "urlhaus",
       "name": "abuse.ch URLhaus — malware distribution URLs/hosts (Auth-Key required since 2026-10-21)",
       "url": "https://urlhaus-api.abuse.ch/v2/files/exports/{AUTH_KEY}/recent.csv",

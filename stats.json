@@ -1,11 +1,16 @@
 {
-  "generated": "2026-11-29T11:54:04.298702+00:00",
-  "total": 3304299,
-  "new_this_run": 944,
+  "generated": "2026-11-29T12:00:54.486341+00:00",
+  "total": 3352834,
+  "new_this_run": 48535,
   "sources": {
-    "phishing-db": {
+    "openphish": {
       "status": "ok",
-      "count": 386080,
+      "count": 283,
+      "new": 0
+    },
+    "phishing-army-snapshot": {
+      "status": "ok",
+      "count": 146769,
       "new": 0
     },
     "quidsup-malicious": {
@@ -13,20 +18,60 @@
       "count": 125,
       "new": 0
     },
-    "openphish": {
-      "status": "ok",
-      "count": 283,
-      "new": 0
-    },
     "scam-blocklist": {
       "status": "ok",
       "count": 457737,
       "new": 0
     },
-    "phishing-army-snapshot": {
+    "phishing-filter": {
       "status": "ok",
-      "count": 146769,
-      "new": 944
+      "count": 16144,
+      "new": 1999
+    },
+    "shadowwhisperer-malware": {
+      "status": "ok",
+      "count": 29553,
+      "new": 16961
+    },
+    "kadhosts": {
+      "status": "ok",
+      "count": 50950,
+      "new": 23644
+    },
+    "phishing-db": {
+      "status": "ok",
+      "count": 386080,
+      "new": 0
+    },
+    "shadowwhisperer-scam": {
+      "status": "ok",
+      "count": 6185,
+      "new": 5220
+    },
+    "disconnect-malware": {
+      "status": "ok",
+      "count": 1,
+      "new": 1
+    },
+    "botvrij-hostnames": {
+      "status": "ok",
+      "count": 2,
+      "new": 2
+    },
+    "cybercrime-tracker": {
+      "status": "ok",
+      "count": 13015,
+      "new": 691
+    },
+    "botvrij-domains": {
+      "status": "ok",
+      "count": 0,
+      "new": 0
+    },
+    "vxvault": {
+      "status": "ok",
+      "count": 20,
+      "new": 17
     }
   }
 }

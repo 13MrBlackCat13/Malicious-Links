@@ -79,6 +79,10 @@ def parse_feed(text: str, feed_type: str) -> set[str]:
             if line.startswith("0.0.0.0 ") or line.startswith("127.0.0.1 "):
                 line = line.split()[-1]
             domain = clean(line)
+        elif feed_type == "ioc_first":
+            # MISP-style IOC exports: "domain # hostname - description"
+            first = line.split("#", 1)[0].split()
+            domain = clean(first[0]) if first else None
         elif feed_type == "txt_urls":
             domain = extract_domain_from_url(line)
         elif feed_type == "hosts":
