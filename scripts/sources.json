@@ -45,23 +45,23 @@
     },
     {
       "id": "urlhaus",
-      "name": "abuse.ch URLhaus — malware distribution domains (Auth-Key required since 2026-10-21)",
-      "url": "https://urlhaus.abuse.ch/api/v1/export/domains/",
-      "type": "txt_domains",
+      "name": "abuse.ch URLhaus — malware distribution URLs/hosts (Auth-Key required since 2026-10-21)",
+      "url": "https://urlhaus-api.abuse.ch/v2/files/exports/{AUTH_KEY}/recent.csv",
+      "type": "txt_urls",
       "license": "CC-BY-4.0",
       "enabled": false,
       "auth_env": "ABUSECH_AUTH_KEY",
-      "note": "Get a free key at https://auth.abuse.ch/, then enable this source and set the ABUSECH_AUTH_KEY secret in GitHub Actions"
+      "note": "Free key at https://auth.abuse.ch/. The key is substituted into the URL placeholder. Column format is unverified until first successful fetch — check with: python -I scripts/collect.py --only urlhaus"
     },
     {
       "id": "threatfox",
       "name": "abuse.ch ThreatFox — C2/IOC domains (Auth-Key required since 2026-10-21)",
-      "url": "https://threatfox.abuse.ch/api/v1/export/domains/",
-      "type": "txt_domains",
+      "url": "https://threatfox-api.abuse.ch/v2/files/exports/{AUTH_KEY}/recent.csv",
+      "type": "txt_urls",
       "license": "CC-BY-4.0",
       "enabled": false,
       "auth_env": "ABUSECH_AUTH_KEY",
-      "note": "Same Auth-Key as URLhaus"
+      "note": "Same key as URLhaus. Export path unverified — confirm on https://threatfox.abuse.ch/api/ before enabling"
     }
   ]
 }

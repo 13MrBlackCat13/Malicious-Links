@@ -111,6 +111,8 @@ def fetch(source: dict, config: dict) -> tuple[dict, str | None, int]:
         key = os.environ.get(auth_env, "").strip()
         if not key:
             return source, None, 0  # skipped: no key
+        # abuse.ch v2 exports embed the key in the URL path; header kept for feeds that want it
+        url = url.replace("{AUTH_KEY}", urllib.parse.quote(key))
         headers["Auth-Key"] = key
     timeout = config.get("timeout_seconds", 90)
     try:
