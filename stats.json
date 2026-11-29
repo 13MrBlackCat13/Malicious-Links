@@ -1,0 +1,32 @@
+{
+  "generated": "2026-11-29T11:11:33.153054+00:00",
+  "total": 3303355,
+  "new_this_run": 140590,
+  "sources": {
+    "openphish": {
+      "status": "ok",
+      "count": 283,
+      "new": 0
+    },
+    "scam-blocklist": {
+      "status": "ok",
+      "count": 457737,
+      "new": 0
+    },
+    "quidsup-malicious": {
+      "status": "ok",
+      "count": 125,
+      "new": 2
+    },
+    "phishing-db": {
+      "status": "ok",
+      "count": 386080,
+      "new": 0
+    },
+    "phishing-army-snapshot": {
+      "status": "ok",
+      "count": 146807,
+      "new": 140588
+    }
+  }
+}
