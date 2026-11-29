@@ -1,21 +1,11 @@
 {
-  "generated": "2026-11-29T12:25:52.160512+00:00",
-  "total": 3354770,
-  "new_this_run": 1951,
+  "generated": "2026-11-29T12:27:25.679895+00:00",
+  "total": 3354775,
+  "new_this_run": 5,
   "sources": {
     "phishing-db": {
       "status": "ok",
       "count": 386078,
-      "new": 0
-    },
-    "openphish": {
-      "status": "ok",
-      "count": 277,
-      "new": 201
-    },
-    "phishing-army-snapshot": {
-      "status": "ok",
-      "count": 146769,
       "new": 0
     },
     "quidsup-malicious": {
@@ -23,9 +13,14 @@
       "count": 125,
       "new": 0
     },
-    "scam-blocklist": {
+    "openphish": {
       "status": "ok",
-      "count": 457737,
+      "count": 277,
+      "new": 0
+    },
+    "phishing-army-snapshot": {
+      "status": "ok",
+      "count": 146769,
       "new": 0
     },
     "phishing-filter": {
@@ -33,14 +28,14 @@
       "count": 16144,
       "new": 0
     },
-    "shadowwhisperer-scam": {
-      "status": "ok",
-      "count": 6185,
-      "new": 0
-    },
     "shadowwhisperer-malware": {
       "status": "ok",
       "count": 29553,
+      "new": 0
+    },
+    "shadowwhisperer-scam": {
+      "status": "ok",
+      "count": 6185,
       "new": 0
     },
     "kadhosts": {
@@ -48,9 +43,9 @@
       "count": 50950,
       "new": 0
     },
-    "cybercrime-tracker": {
+    "scam-blocklist": {
       "status": "ok",
-      "count": 13015,
+      "count": 457737,
       "new": 0
     },
     "vxvault": {
@@ -58,15 +53,20 @@
       "count": 19,
       "new": 0
     },
+    "cybercrime-tracker": {
+      "status": "ok",
+      "count": 13015,
+      "new": 0
+    },
     "threatfox": {
       "status": "ok",
-      "count": 1263,
-      "new": 821
+      "count": 1268,
+      "new": 5
     },
     "urlhaus": {
       "status": "ok",
       "count": 967,
-      "new": 929
+      "new": 0
     }
   }
 }

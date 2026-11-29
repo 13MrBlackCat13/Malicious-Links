@@ -1,10 +1,10 @@
 # Feed sync report
 
-Generated: 2026-11-29 12:25 UTC
+Generated: 2026-11-29 12:27 UTC
 
 | Total domains before | Total domains after | New this run |
 |---|---|---|
-| 3,352,819 | 3,354,770 | +1,951 |
+| 3,354,770 | 3,354,775 | +5 |
 
 ## Sources
 
@@ -18,8 +18,8 @@ Generated: 2026-11-29 12:25 UTC
 | `phishing-filter` | ok | 16,144 | +0 |
 | `cybercrime-tracker` | ok | 13,015 | +0 |
 | `shadowwhisperer-scam` | ok | 6,185 | +0 |
-| `threatfox` | ok | 1,263 | +821 |
-| `urlhaus` | ok | 967 | +929 |
-| `openphish` | ok | 277 | +201 |
+| `threatfox` | ok | 1,268 | +5 |
+| `urlhaus` | ok | 967 | +0 |
+| `openphish` | ok | 277 | +0 |
 | `quidsup-malicious` | ok | 125 | +0 |
 | `vxvault` | ok | 19 | +0 |
