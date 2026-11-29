@@ -7,6 +7,11 @@
 # One domain per line. Blank lines and lines starting with "#" are ignored.
 # Keep entries lowercase. A leading dot is stripped automatically.
 #
-# Examples (remove the "#" to activate):
-# example-false-positive.com
-# my-own-domain.net
+# Confirmed false positives (keep synced with removed-domain PRs):
+# - wayza.com — PR #4/#5 (removed 2026-11-29, false positive)
+# - urlr.me — PR #2 (removed 2024-11, legitimate website)
+# - fileexchange.thyssenkrupp.com — PR #1 discussion (removed 2024-06,
+#   legitimate thyssenkrupp AG file-sharing portal)
+wayza.com
+urlr.me
+fileexchange.thyssenkrupp.com
