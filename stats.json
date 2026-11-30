@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-29T12:27:25.679895+00:00",
-  "total": 3354775,
-  "new_this_run": 5,
+  "generated": "2026-11-30T14:51:41.221126+00:00",
+  "total": 3357981,
+  "new_this_run": 3206,
   "sources": {
     "phishing-db": {
       "status": "ok",
@@ -15,32 +15,32 @@
     },
     "openphish": {
       "status": "ok",
-      "count": 277,
-      "new": 0
-    },
-    "phishing-army-snapshot": {
-      "status": "ok",
-      "count": 146769,
-      "new": 0
+      "count": 282,
+      "new": 269
     },
     "phishing-filter": {
       "status": "ok",
-      "count": 16144,
-      "new": 0
+      "count": 16169,
+      "new": 445
+    },
+    "kadhosts": {
+      "status": "ok",
+      "count": 50804,
+      "new": 955
+    },
+    "phishing-army-snapshot": {
+      "status": "ok",
+      "count": 147006,
+      "new": 1204
     },
     "shadowwhisperer-malware": {
       "status": "ok",
-      "count": 29553,
-      "new": 0
+      "count": 29554,
+      "new": 1
     },
     "shadowwhisperer-scam": {
       "status": "ok",
       "count": 6185,
-      "new": 0
-    },
-    "kadhosts": {
-      "status": "ok",
-      "count": 50950,
       "new": 0
     },
     "scam-blocklist": {
@@ -60,13 +60,13 @@
     },
     "threatfox": {
       "status": "ok",
-      "count": 1268,
-      "new": 5
+      "count": 1337,
+      "new": 295
     },
     "urlhaus": {
       "status": "ok",
-      "count": 967,
-      "new": 0
+      "count": 987,
+      "new": 37
     }
   }
 }
