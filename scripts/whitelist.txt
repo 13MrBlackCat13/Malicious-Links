@@ -15,3 +15,7 @@
 wayza.com
 urlr.me
 fileexchange.thyssenkrupp.com
+# yellowcat.site — issue #6 (removed 2026-12-04): domain re-registered 2026-10-02
+# by new owner (RDAP-verified), Japanese literary site, VT 0/0; listed due to
+# previous owner's history
+yellowcat.site
