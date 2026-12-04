@@ -1,72 +1,12 @@
 {
-  "generated": "2026-12-04T15:41:34.957391+00:00",
-  "total": 3365419,
-  "new_this_run": 7439,
+  "generated": "2026-12-04T15:58:57.128127+00:00",
+  "total": 3366897,
+  "new_this_run": 1478,
   "sources": {
-    "phishing-army-snapshot": {
-      "status": "error: feed returned HTML \u2014 URL probably moved",
-      "count": 0,
-      "new": 0
-    },
-    "phishing-db": {
+    "phishing-army-official": {
       "status": "ok",
-      "count": 386078,
-      "new": 0
-    },
-    "quidsup-malicious": {
-      "status": "ok",
-      "count": 125,
-      "new": 0
-    },
-    "openphish": {
-      "status": "ok",
-      "count": 296,
-      "new": 287
-    },
-    "phishing-filter": {
-      "status": "ok",
-      "count": 16002,
-      "new": 872
-    },
-    "kadhosts": {
-      "status": "ok",
-      "count": 51246,
-      "new": 5572
-    },
-    "shadowwhisperer-malware": {
-      "status": "ok",
-      "count": 29587,
-      "new": 33
-    },
-    "shadowwhisperer-scam": {
-      "status": "ok",
-      "count": 6185,
-      "new": 0
-    },
-    "scam-blocklist": {
-      "status": "ok",
-      "count": 457737,
-      "new": 0
-    },
-    "vxvault": {
-      "status": "ok",
-      "count": 19,
-      "new": 1
-    },
-    "cybercrime-tracker": {
-      "status": "ok",
-      "count": 13015,
-      "new": 0
-    },
-    "threatfox": {
-      "status": "ok",
-      "count": 1285,
-      "new": 582
-    },
-    "urlhaus": {
-      "status": "ok",
-      "count": 1042,
-      "new": 92
+      "count": 146181,
+      "new": 1478
     }
   }
 }

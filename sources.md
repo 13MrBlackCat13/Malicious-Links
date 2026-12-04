@@ -8,7 +8,8 @@ code and documentation only.
 |---|---|---|---|---|
 | `phishing-db` | [mitchellkrogza/Phishing.Database](https://github.com/mitchellkrogza/Phishing.Database) | Active phishing domains, updated daily | GPL-3.0 | enabled |
 | `scam-blocklist` | [jarelllama/Scam-Blocklist](https://github.com/jarelllama/Scam-Blocklist) | Scam/phishing domains via Google Search API + public databases | CC-BY-4.0 | enabled |
-| `phishing-army-snapshot` | [phishing-army-last-3-hours](https://github.com/anhdowastaken/phishing-army-last-3-hours) | Phishing Army mirror, refreshed hourly | CC-BY-4.0 | enabled |
+| `phishing-army-official` | [phishing.army](https://phishing.army/) | Official community list — aggregates PhishTank, OpenPhish, CERT.PL, Phishunt, urlscan.io and more | CC-BY-4.0 | enabled (Cloudflare front — collector guard rejects challenge pages) |
+| `phishing-army-snapshot` | [phishing-army-last-3-hours](https://github.com/anhdowastaken/phishing-army-last-3-hours) | Phishing Army mirror | CC-BY-4.0 | disabled — mirror's updater saves Cloudflare challenge HTML into its cache when blocked; use the official feed |
 | `phishing-filter` | [malware-filter/phishing-filter](https://gitlab.com/malware-filter/phishing-filter) | Aggregated phishing domains (multiple upstreams) | MIT | enabled |
 | `kadhosts` | [KADhosts (PolishFiltersTeam)](https://github.com/PolishFiltersTeam/KADhosts) | Fraud and scam domains | MPL-2.0 | enabled |
 | `shadowwhisperer-malware` | [ShadowWhisperer/BlockLists](https://github.com/ShadowWhisperer/BlockLists) | Malware / PUP / phishing domains | See repo (attribution required) | enabled |

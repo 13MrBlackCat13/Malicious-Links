@@ -20,12 +20,22 @@
       "enabled": true
     },
     {
+      "id": "phishing-army-official",
+      "name": "Phishing Army — official community blocklist (PhishTank, CERT.PL, Phishunt, urlscan.io + more)",
+      "url": "https://phishing.army/download/phishing-army-domains.txt",
+      "type": "txt_domains",
+      "license": "CC-BY-4.0",
+      "enabled": true,
+      "note": "Official feed, refreshed every 4h. Sits behind Cloudflare — may occasionally serve an HTML challenge page; collector guard rejects it and the weekly rerun heals transient failures"
+    },
+    {
       "id": "phishing-army-snapshot",
       "name": "Phishing Army (hourly snapshot mirror)",
       "url": "https://raw.githubusercontent.com/anhdowastaken/phishing-army-last-3-hours/master/phishing_army_cache.txt",
       "type": "txt_domains",
       "license": "CC-BY-4.0",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-04: the mirror updater saves Cloudflare challenge HTML into its cache file when phishing.army blocks it (poisoned mirror data). Use phishing-army-official instead"
     },
     {
       "id": "openphish",
