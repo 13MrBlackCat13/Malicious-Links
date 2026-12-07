@@ -1,6 +1,6 @@
 # Malicious-Links
 
-![domains](https://img.shields.io/badge/domains-3%2C365%2C419-crimson)
+![domains](https://img.shields.io/badge/domains-3%2C378%2C620-crimson)
 ![last commit](https://img.shields.io/github/last-commit/13MrBlackCat13/Malicious-Links)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
