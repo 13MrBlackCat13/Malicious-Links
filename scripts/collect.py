@@ -61,6 +61,11 @@ def load_whitelist() -> set[str]:
     return out
 
 
+def matching(domains: set[str], guard: set[str]) -> set[str]:
+    """Entries whose name is in guard, counting a wildcard ".x.com" as "x.com"."""
+    return {d for d in domains if d.lstrip(".") in guard}
+
+
 def update_last_seen(seen: set[str], today: str) -> int:
     """Stamp today's date on every domain seen in a feed; returns the number tracked."""
     dates: dict[str, str] = {}
@@ -226,13 +231,14 @@ def main() -> int:
                 continue
             domains = parse_feed(text, source["type"])
             # shared-infrastructure and protected base domains are never added (subdomains are fine)
-            held = sorted(domains & shared_hosts)
+            held = matching(domains, shared_hosts)
             if held:
-                print(f"{source['id']}: skipped protected domains: {', '.join(held)}")
-            domains -= shared_hosts
+                print(f"{source['id']}: skipped protected domains: {', '.join(sorted(held))}")
+            domains -= held
             seen |= domains
-            new = {d for d in domains if d not in existing and d not in whitelist}
-            blocked = len(domains & whitelist)
+            whitelisted = matching(domains, whitelist)
+            new = domains - existing - whitelisted
+            blocked = len(whitelisted)
             results.append(
                 {
                     **source,

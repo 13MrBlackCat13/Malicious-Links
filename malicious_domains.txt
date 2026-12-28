@@ -106545,7 +106545,7 @@
 3e.ralmakesta.workers.dev
 3e.ru.bitcoin.com
 3e.seeds.bitcoin.com
-3e.szbjt.binazirdownloads.ir.
+3e.szbjt.binazirdownloads.ir
 3e.uegenesaret.000webhostapp.com
 3e.us.bitcoin.com
 3e.wwwtanwirstorescom.000webhostapp.com
@@ -148953,7 +148953,7 @@
 6pnc3461.ink
 6pnfsdfm4p.ojuqcvkwwh.madpendesign.com.au
 6pnota2n0fm8pzpp85r9a7sc53jn5prk.ocalam.com
-6po4.q3rzc.villa-esplanada.ro.
+6po4.q3rzc.villa-esplanada.ro
 6pointsmusic.clickfunnels.com
 6poiree554.no-ip.biz
 6poj.mjt.lu
@@ -294382,7 +294382,7 @@ alf.baota.weikeji.icu
 alf.bitcoin.com
 alf.bortogat.ru
 alf.cn.bitcoin.com
-alf.eh.yumbe.go.ug.
+alf.eh.yumbe.go.ug
 alf.eu.bitcoin.com
 alf.jp.bitcoin.com
 alf.ru.bitcoin.com
@@ -539710,7 +539710,6 @@ bit.inter-ctrip.com
 bit.kozow.com
 bit.life
 bit.lshtjtpk6.cc
-bit.ly.
 bit.namecoin.info
 bit.nanopool.org
 bit.okxpro.online
@@ -1133435,7 +1133434,6 @@ gallysorig.nastydollars.com
 galmerts.art
 galmiq.shop
 galmmdsbmi.temp.swtest.ru
-galmmdsbmi.temp.swtest.ru.
 galmour-news.com
 galmov.click
 galmudugmof.so
@@ -2485654,7 +2485652,7 @@ thedom.kg
 thedomaindoggy.com
 thedomainlist.ignorelist.com
 thedomais.info
-thedomapinrobot.com.
+thedomapinrobot.com
 thedomianname.pages.dev
 thedominiontrade-gpt.com
 thedominiontradegpt.net
@@ -2634773,7 +2634771,6 @@ verify-apply-pages.netlify.app
 verify-assistant-service.vercel.app
 verify-att-homedevelo24.weebly.com
 verify-att.app
-verify-att.app.
 verify-auth.hopto.org
 verify-b566d.firebaseapp.com
 verify-b566d.web.app

@@ -22,8 +22,8 @@ REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = REPO / "scripts"
 MAIN_LIST = REPO / "malicious_domains.txt"
 
-# Mirrors normalize.HOSTNAME_RE; keep in sync.
-HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})\.?$")
+# Mirrors normalize.HOSTNAME_RE, minus the trailing dot that normalize strips; keep in sync.
+HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})$")
 
 
 def load_whitelist() -> set[str]:

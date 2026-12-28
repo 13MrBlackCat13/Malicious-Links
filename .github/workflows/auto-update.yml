@@ -38,6 +38,9 @@ jobs:
           ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
         run: python -I scripts/collect.py
 
+      - name: Validate the merged list
+        run: python -I scripts/validate.py
+
       - name: Generate consumer formats
         run: python -I scripts/generate_formats.py
 

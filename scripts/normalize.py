@@ -34,6 +34,7 @@ def clean(line: str) -> str | None:
     if " " in line:
         parts = line.split()
         line = parts[-1]
+    line = line.removesuffix(".")  # "domain.com." is the same name in DNS notation
     if not HOSTNAME_RE.match(line):
         return None
     if line.endswith(REJECT_SUFFIXES) and not line.endswith(("..local",)):

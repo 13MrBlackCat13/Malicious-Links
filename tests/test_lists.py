@@ -47,6 +47,12 @@ class ListsTest(unittest.TestCase):
         for loader in (normalize.load_shared_hosts, validate.load_shared_hosts):
             self.assertLessEqual({"google.com", "github.com"}, loader())
 
+    def test_dot_variants_cannot_bypass_the_guards(self):
+        self.assertEqual(normalize.clean("google.com."), "google.com")
+        self.assertIsNone(validate.HOSTNAME_RE.match("google.com."))
+        domains = {".google.com", "google.com", "sites.google.com", ".evil.com"}
+        self.assertEqual(collect.matching(domains, {"google.com"}), {".google.com", "google.com"})
+
     def test_last_seen_keeps_old_dates(self):
         path = self.dir / "state" / "last_seen.tsv.gz"
         with mock.patch.object(collect, "LAST_SEEN", path):
