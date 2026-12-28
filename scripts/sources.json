@@ -6,7 +6,7 @@
     {
       "id": "phishing-db",
       "name": "Phishing.Database (mitchellkrogza) — active phishing domains",
-      "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+      "url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
       "type": "txt_domains",
       "license": "GPL-3.0",
       "enabled": true
