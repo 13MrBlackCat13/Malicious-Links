@@ -55,6 +55,12 @@ class ListsTest(unittest.TestCase):
         domains = {".google.com", "google.com", "sites.google.com", ".evil.com"}
         self.assertEqual(collect.matching(domains, {"google.com"}), {".google.com", "google.com"})
 
+    def test_pr_mode_compares_additions_with_the_base_list(self):
+        with mock.patch.object(validate, "pr_added_lines", return_value=["new.com", "old.com"]), mock.patch.object(
+            validate, "base_list", return_value={"old.com"}, create=True
+        ):
+            self.assertEqual(validate.check_pr(), ["duplicate of an existing entry: 'old.com'"])
+
     def test_last_seen_keeps_old_dates(self):
         path = self.dir / "state" / "last_seen.tsv.gz"
         with mock.patch.object(collect, "LAST_SEEN", path):

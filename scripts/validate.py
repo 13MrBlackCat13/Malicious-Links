@@ -101,11 +101,22 @@ def pr_added_lines() -> list[str]:
     return added
 
 
+def base_list() -> set[str]:
+    """The list before the PR; the checked-out file already contains the added lines."""
+    result = subprocess.run(
+        ["git", "show", "origin/main:malicious_domains.txt"],
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        cwd=REPO,
+        check=True,
+    )
+    return set(result.stdout.split())
+
+
 def check_pr() -> list[str]:
     problems: list[str] = []
-    existing: set[str] = set()
-    if MAIN_LIST.exists():
-        existing = {l.strip() for l in MAIN_LIST.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()}
+    existing = base_list()
     whitelist = load_whitelist()
     shared_hosts = load_shared_hosts()
     added = pr_added_lines()
