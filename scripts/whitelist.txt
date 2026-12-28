@@ -19,3 +19,7 @@ fileexchange.thyssenkrupp.com
 # by new owner (RDAP-verified), Japanese literary site, VT 0/0; listed due to
 # previous owner's history
 yellowcat.site
+# discord-accounts.com — issue #7 (removed 2026-12-28): maintainer decision;
+# third-party Discord account store, no phishing or malware found, states it is
+# not affiliated with Discord
+discord-accounts.com
