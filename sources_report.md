@@ -1,25 +1,25 @@
 # Feed sync report
 
-Generated: 2026-12-21 11:31 UTC
+Generated: 2026-12-28 16:29 UTC
 
 | Total domains before | Total domains after | New this run |
 |---|---|---|
-| 3,399,308 | 3,411,049 | +11,741 |
+| 3,411,048 | 3,420,888 | +9,840 |
 
 ## Sources
 
 | id | status | entries | new |
 |---|---|---|---|
 | `scam-blocklist` | ok | 457,737 | +0 |
-| `phishing-db` | ok | 387,265 | +121 |
-| `phishing-army-official` | ok | 149,452 | +1,395 |
-| `kadhosts` | ok | 53,801 | +8,088 |
-| `shadowwhisperer-malware` | ok | 27,236 | +0 |
-| `phishing-filter` | ok | 15,566 | +923 |
+| `phishing-db` | ok | 387,288 | +70 |
+| `phishing-army-official` | ok | 146,985 | +4,590 |
+| `kadhosts` | ok | 51,695 | +3,205 |
+| `shadowwhisperer-malware` | ok | 27,239 | +3 |
+| `phishing-filter` | ok | 14,323 | +137 |
 | `cybercrime-tracker` | ok | 13,015 | +0 |
-| `shadowwhisperer-scam` | ok | 6,188 | +2 |
-| `urlhaus` | ok | 1,287 | +262 |
-| `threatfox` | ok | 896 | +701 |
-| `openphish` | ok | 270 | +249 |
+| `shadowwhisperer-scam` | ok | 6,188 | +0 |
+| `threatfox` | ok | 1,620 | +1,452 |
+| `urlhaus` | ok | 1,404 | +376 |
+| `openphish` | ok | 180 | +7 |
 | `quidsup-malicious` | ok | 125 | +0 |
 | `vxvault` | ok | 19 | +0 |

@@ -1,72 +1,72 @@
 {
-  "generated": "2026-12-21T11:31:52.575246+00:00",
-  "total": 3411049,
-  "new_this_run": 11741,
+  "generated": "2026-12-28T16:29:08.580496+00:00",
+  "total": 3420888,
+  "new_this_run": 9840,
   "sources": {
-    "scam-blocklist": {
+    "phishing-army-official": {
       "status": "ok",
-      "count": 457737,
-      "new": 0
+      "count": 146985,
+      "new": 4590
+    },
+    "openphish": {
+      "status": "ok",
+      "count": 180,
+      "new": 7
     },
     "quidsup-malicious": {
       "status": "ok",
       "count": 125,
       "new": 0
     },
-    "openphish": {
+    "scam-blocklist": {
       "status": "ok",
-      "count": 270,
-      "new": 249
-    },
-    "phishing-db": {
-      "status": "ok",
-      "count": 387265,
-      "new": 121
-    },
-    "phishing-filter": {
-      "status": "ok",
-      "count": 15566,
-      "new": 923
+      "count": 457737,
+      "new": 0
     },
     "shadowwhisperer-malware": {
       "status": "ok",
-      "count": 27236,
-      "new": 0
+      "count": 27239,
+      "new": 3
     },
-    "kadhosts": {
+    "phishing-filter": {
       "status": "ok",
-      "count": 53801,
-      "new": 8088
+      "count": 14323,
+      "new": 137
     },
     "shadowwhisperer-scam": {
       "status": "ok",
       "count": 6188,
-      "new": 2
-    },
-    "phishing-army-official": {
-      "status": "ok",
-      "count": 149452,
-      "new": 1395
-    },
-    "cybercrime-tracker": {
-      "status": "ok",
-      "count": 13015,
       "new": 0
+    },
+    "kadhosts": {
+      "status": "ok",
+      "count": 51695,
+      "new": 3205
     },
     "vxvault": {
       "status": "ok",
       "count": 19,
       "new": 0
     },
+    "cybercrime-tracker": {
+      "status": "ok",
+      "count": 13015,
+      "new": 0
+    },
+    "phishing-db": {
+      "status": "ok",
+      "count": 387288,
+      "new": 70
+    },
     "threatfox": {
       "status": "ok",
-      "count": 896,
-      "new": 701
+      "count": 1620,
+      "new": 1452
     },
     "urlhaus": {
       "status": "ok",
-      "count": 1287,
-      "new": 262
+      "count": 1404,
+      "new": 376
     }
   }
 }
