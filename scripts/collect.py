@@ -7,6 +7,7 @@ merges them with the current malicious_domains.txt and writes:
 - malicious_domains.txt  (sorted, normalized union)
 - sources_report.md      (per-source status/counters for this run)
 - stats.json             (machine-readable summary used by CI)
+- .state/last_seen.tsv.gz (last date each domain was seen in a feed)
 
 Downloaded feeds are cached under .cache/ (gitignored) for inspection only;
 they are treated as untrusted text and never executed.
@@ -16,6 +17,7 @@ Usage:
 """
 import argparse
 import csv
+import gzip
 import http.client
 import json
 import os
@@ -36,6 +38,8 @@ SCRIPTS = Path(__file__).resolve().parent
 MAIN_LIST = REPO / "malicious_domains.txt"
 WHITELIST = SCRIPTS / "whitelist.txt"
 CACHE_DIR = REPO / ".cache"
+# last date each domain appeared in a feed; carried between runs as a release asset
+LAST_SEEN = REPO / ".state" / "last_seen.tsv.gz"
 
 UA_PLACEHOLDER = "MaliciousLinks-Collector/1.0"
 FETCH_ATTEMPTS = 3
@@ -55,6 +59,19 @@ def load_whitelist() -> set[str]:
             out.add(domain)
             out.add(domain.lstrip("."))
     return out
+
+
+def update_last_seen(seen: set[str], today: str) -> int:
+    """Stamp today's date on every domain seen in a feed; returns the number tracked."""
+    dates: dict[str, str] = {}
+    if LAST_SEEN.exists():
+        with gzip.open(LAST_SEEN, "rt", encoding="utf-8") as fh:
+            dates = dict(line.rstrip("\n").split("\t") for line in fh)
+    dates.update(dict.fromkeys(seen, today))
+    LAST_SEEN.parent.mkdir(exist_ok=True)
+    with gzip.open(LAST_SEEN, "wt", encoding="utf-8", newline="\n") as fh:
+        fh.writelines(f"{domain}\t{dates[domain]}\n" for domain in sorted(dates))
+    return len(dates)
 
 
 def extract_domain_from_url(value: str) -> str | None:
@@ -191,6 +208,7 @@ def main() -> int:
     total_before = len(existing)
 
     results: list[dict] = []
+    seen: set[str] = set()
     max_workers = config.get("max_workers", 4)
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futures = {pool.submit(fetch, s, config): s for s in sources}
@@ -207,8 +225,12 @@ def main() -> int:
                 )
                 continue
             domains = parse_feed(text, source["type"])
-            # shared-infrastructure base domains are never added (subdomains are fine)
+            # shared-infrastructure and protected base domains are never added (subdomains are fine)
+            held = sorted(domains & shared_hosts)
+            if held:
+                print(f"{source['id']}: skipped protected domains: {', '.join(held)}")
             domains -= shared_hosts
+            seen |= domains
             new = {d for d in domains if d not in existing and d not in whitelist}
             blocked = len(domains & whitelist)
             results.append(
@@ -229,6 +251,7 @@ def main() -> int:
 
     if not args.dry_run:
         MAIN_LIST.write_text("\n".join(ordered) + "\n", encoding="utf-8")
+        print(f"last seen: tracking {update_last_seen(seen, now.strftime('%Y-%m-%d')):,} domains")
 
     ok_rows = "\n".join(
         f"| `{r['id']}` | {r['status']} | {r['count']:,} | +{r['new']:,} |"
@@ -241,6 +264,8 @@ Generated: {now.strftime('%Y-%m-%d %H:%M UTC')}
 | Total domains before | Total domains after | New this run |
 |---|---|---|
 | {total_before:,} | {len(ordered):,} | +{len(ordered) - total_before:,} |
+
+Listed domains present in a feed this run: {len(existing & seen):,}; in no feed: {len(existing - seen):,}
 
 ## Sources
 

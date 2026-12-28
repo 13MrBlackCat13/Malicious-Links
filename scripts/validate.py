@@ -40,15 +40,16 @@ def load_whitelist() -> set[str]:
 
 
 def load_shared_hosts() -> set[str]:
-    """Base domains of shared infrastructure — exact base must never be listed."""
-    shared_file = SCRIPTS / "shared_hosts.txt"
+    """Shared infrastructure and protected sites — exact base must never be listed."""
     out: set[str] = set()
-    if not shared_file.exists():
-        return out
-    for line in shared_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        domain = line.strip().lower()
-        if domain and not domain.startswith("#"):
-            out.add(domain.lstrip("."))
+    for name in ("shared_hosts.txt", "protected_domains.txt"):
+        path = SCRIPTS / name
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            domain = line.strip().lower()
+            if domain and not domain.startswith("#"):
+                out.add(domain.lstrip("."))
     return out
 
 
@@ -74,7 +75,7 @@ def check_whole_list() -> list[str]:
         if line in whitelist:
             problems.append(f"line {i}: whitelisted entry {line!r}")
         if line.lstrip(".") in shared_hosts:
-            problems.append(f"line {i}: shared-infrastructure base domain {line!r} (see scripts/shared_hosts.txt)")
+            problems.append(f"line {i}: protected base domain {line!r} (see scripts/shared_hosts.txt, scripts/protected_domains.txt)")
         if line <= previous and line != previous:
             problems.append(f"line {i}: sort order broken after {previous!r}")
         if line in seen:
@@ -121,7 +122,7 @@ def check_pr() -> list[str]:
         if stripped in whitelist:
             problems.append(f"whitelisted entry: {stripped!r}")
         if stripped.lstrip(".") in shared_hosts:
-            problems.append(f"shared-infrastructure base domain: {stripped!r} (see scripts/shared_hosts.txt)")
+            problems.append(f"protected base domain: {stripped!r} (see scripts/shared_hosts.txt, scripts/protected_domains.txt)")
         if stripped in existing:
             problems.append(f"duplicate of an existing entry: {stripped!r}")
     return problems

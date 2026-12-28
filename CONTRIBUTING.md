@@ -26,6 +26,9 @@ CI checks all of them automatically:
    it. Whitelisted domains are excluded everywhere: from the manual list and
    from every aggregated feed.
 
+Well-known legitimate sites are listed in `scripts/protected_domains.txt`: their
+base domain can never be listed, but their subdomains can.
+
 ## Local development
 
 All tooling is plain Python 3 (stdlib only, no dependencies):

@@ -4,3 +4,4 @@ formats/
 *.bak
 __pycache__/
 .env
+.state/

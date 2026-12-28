@@ -41,6 +41,17 @@ def load_domains() -> tuple[list[str], int]:
     return sorted(domains), wildcards
 
 
+def drop_covered(domains: list[str]) -> list[str]:
+    """Drop entries whose parent is also listed; for formats that block subdomains anyway."""
+    listed = set(domains)
+    out = []
+    for domain in domains:
+        labels = domain.split(".")
+        if not any(".".join(labels[i:]) in listed for i in range(1, len(labels))):
+            out.append(domain)
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(OUT_DIR))
@@ -55,12 +66,14 @@ def main() -> int:
     domains, wildcards = load_domains()
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     banner = BANNER.format(total=len(domains), date=date)
+    # hosts files match exact names only, so hosts.txt keeps every entry
+    compact = drop_covered(domains)
 
     outputs = {
         "hosts.txt": f"{banner}\n0.0.0.0 " + "\n0.0.0.0 ".join(domains) + "\n",
-        "adguard.txt": f"{banner}\n" + "\n".join(f"||{d}^" for d in domains) + "\n",
-        "dnsmasq.txt": f"{banner}\naddress=/" + "\naddress=/".join(domains) + "/\n",
-        "unbound.txt": f"{banner}\nlocal-zone: " + "\nlocal-zone: ".join(f'"{d}" refuse' for d in domains) + "\n",
+        "adguard.txt": f"{banner}\n" + "\n".join(f"||{d}^" for d in compact) + "\n",
+        "dnsmasq.txt": f"{banner}\n" + "\n".join(f"address=/{d}/" for d in compact) + "\n",
+        "unbound.txt": f"{banner}\nlocal-zone: " + "\nlocal-zone: ".join(f'"{d}" refuse' for d in compact) + "\n",
     }
 
     stats = {"generated": datetime.now(timezone.utc).isoformat(), "total_domains": len(domains), "wildcard_entries_expanded": wildcards, "formats": {}}
