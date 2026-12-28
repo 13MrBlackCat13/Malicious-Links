@@ -24,10 +24,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore last-seen dates from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASSETS=$(gh release view --json assets --jq '.assets[].name')
+          if grep -qx last_seen.tsv.gz <<< "$ASSETS"; then
+            gh release download --pattern last_seen.tsv.gz --dir .state
+          fi
+
       - name: Collect feeds and merge
         env:
           ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
         run: python -I scripts/collect.py
+
+      - name: Validate the merged list
+        run: python -I scripts/validate.py
 
       - name: Generate consumer formats
         run: python -I scripts/generate_formats.py
@@ -64,4 +76,5 @@ jobs:
           gh release create "$TAG" \
             --title "Feed sync $DATE — $TOTAL domains" \
             --notes "$REPORT" \
-            formats/hosts.txt formats/adguard.txt formats/dnsmasq.txt formats/unbound.txt formats/sha256sums.txt
+            formats/hosts.txt formats/adguard.txt formats/dnsmasq.txt formats/unbound.txt formats/sha256sums.txt \
+            .state/last_seen.tsv.gz

@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 # A leading dot marks a wildcard entry (blocks every subdomain of the root).
 # Both the dot and the rest must still form a valid hostname pattern.
-HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})\.?$")
+HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})$")
 
 REJECT_SUFFIXES = (".local", ".localhost", ".invalid", ".example", ".test")
 
@@ -34,6 +34,7 @@ def clean(line: str) -> str | None:
     if " " in line:
         parts = line.split()
         line = parts[-1]
+    line = line.removesuffix(".")  # "domain.com." is the same name in DNS notation
     if not HOSTNAME_RE.match(line):
         return None
     if line.endswith(REJECT_SUFFIXES) and not line.endswith(("..local",)):
@@ -56,15 +57,16 @@ def load_whitelist() -> set[str]:
 
 
 def load_shared_hosts() -> set[str]:
-    """Base domains of shared infrastructure: exact base never allowed, subdomains fine."""
-    shared_file = REPO / "scripts" / "shared_hosts.txt"
-    if not shared_file.exists():
-        return set()
+    """Shared infrastructure and protected sites: exact base never allowed, subdomains fine."""
     out = set()
-    for line in shared_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        domain = clean(line)
-        if domain:
-            out.add(domain.lstrip("."))
+    for name in ("shared_hosts.txt", "protected_domains.txt"):
+        path = REPO / "scripts" / name
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            domain = clean(line)
+            if domain:
+                out.add(domain.lstrip("."))
     return out
 
 
