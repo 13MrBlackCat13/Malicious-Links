@@ -6,7 +6,7 @@ code and documentation only.
 
 | id | Source | Content | License | Status |
 |---|---|---|---|---|
-| `phishing-db` | [mitchellkrogza/Phishing.Database](https://github.com/mitchellkrogza/Phishing.Database) | Active phishing domains, updated daily | GPL-3.0 | enabled |
+| `phishing-db` | [Phishing-Database/Phishing.Database](https://github.com/Phishing-Database/Phishing.Database) | Active phishing domains, updated daily | GPL-3.0 | enabled — downloaded from `phish.co.za`, the host linked in the upstream README |
 | `scam-blocklist` | [jarelllama/Scam-Blocklist](https://github.com/jarelllama/Scam-Blocklist) | Scam/phishing domains via Google Search API + public databases | CC-BY-4.0 | enabled |
 | `phishing-army-official` | [phishing.army](https://phishing.army/) | Official community list — aggregates PhishTank, OpenPhish, CERT.PL, Phishunt, urlscan.io and more | CC-BY-4.0 | enabled (Cloudflare front — collector guard rejects challenge pages) |
 | `phishing-army-snapshot` | [phishing-army-last-3-hours](https://github.com/anhdowastaken/phishing-army-last-3-hours) | Phishing Army mirror | CC-BY-4.0 | disabled — mirror's updater saves Cloudflare challenge HTML into its cache when blocked; use the official feed |

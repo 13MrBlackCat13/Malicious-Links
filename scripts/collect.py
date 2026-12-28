@@ -16,9 +16,11 @@ Usage:
 """
 import argparse
 import csv
+import http.client
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -36,6 +38,7 @@ WHITELIST = SCRIPTS / "whitelist.txt"
 CACHE_DIR = REPO / ".cache"
 
 UA_PLACEHOLDER = "MaliciousLinks-Collector/1.0"
+FETCH_ATTEMPTS = 3
 
 
 class FeedError(Exception):
@@ -139,14 +142,21 @@ def fetch(source: dict, config: dict) -> tuple[dict, str | None, int]:
         url = url.replace("{AUTH_KEY}", urllib.parse.quote(key))
         headers["Auth-Key"] = key
     timeout = config.get("timeout_seconds", 90)
-    try:
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                return source, None, resp.status
-            data = resp.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise FeedError(f"network error: {exc}") from exc
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status != 200:
+                    return source, None, resp.status
+                data = resp.read()
+            break
+        # HTTPException covers IncompleteRead (connection cut mid-body), which is not an OSError
+        except (OSError, http.client.HTTPException) as exc:
+            permanent = isinstance(exc, urllib.error.HTTPError) and exc.code < 500 and exc.code != 429
+            if permanent or attempt == FETCH_ATTEMPTS:
+                raise FeedError(f"network error: {exc}") from exc
+            print(f"{source['id']}: attempt {attempt} failed ({exc}), retrying", file=sys.stderr)
+            time.sleep(5 * attempt)
     text = data.decode("utf-8", errors="replace")
     head = text[:512].lstrip().lower()
     if head.startswith("<!doctype") or head.startswith("<html"):
