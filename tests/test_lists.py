@@ -49,6 +49,8 @@ class ListsTest(unittest.TestCase):
 
     def test_dot_variants_cannot_bypass_the_guards(self):
         self.assertEqual(normalize.clean("google.com."), "google.com")
+        self.assertIsNone(normalize.clean("google.com.."))
+        self.assertEqual(normalize.HOSTNAME_RE.pattern, validate.HOSTNAME_RE.pattern)
         self.assertIsNone(validate.HOSTNAME_RE.match("google.com."))
         domains = {".google.com", "google.com", "sites.google.com", ".evil.com"}
         self.assertEqual(collect.matching(domains, {"google.com"}), {".google.com", "google.com"})

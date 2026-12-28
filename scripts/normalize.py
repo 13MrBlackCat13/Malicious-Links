@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 # A leading dot marks a wildcard entry (blocks every subdomain of the root).
 # Both the dot and the rest must still form a valid hostname pattern.
-HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})\.?$")
+HOSTNAME_RE = re.compile(r"^(\.)?(?=.{1,253}\.?$)(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*(\.[a-z]{2,63})$")
 
 REJECT_SUFFIXES = (".local", ".localhost", ".invalid", ".example", ".test")
 
